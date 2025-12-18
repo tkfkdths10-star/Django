@@ -77,6 +77,15 @@ def movie_detail(request, index):
     context = {'movie' : movie}
     return render(request, 'movie.html', context)
 
+def gugu(request, num):
+    context = {
+        'num' : num,
+         'results' : [num * i for i in range(1,10)]
+    }
+
+
+    return render(request, 'gugu.html', context)
+
 
 urlpatterns = [
     path('admin/', admin.site.urls),
@@ -88,4 +97,5 @@ urlpatterns = [
     path('language/<str:lang>/', language),
     path('movie/', movies),
     path('movie/<int:index>/', movie_detail),
+    path('gugu/<int:num>/', gugu),
 ]
